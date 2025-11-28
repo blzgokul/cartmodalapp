@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-// ✅ Navbar Component
 function Navbar({ cartCount, openModal }) {
   return (
     <nav className="bg-blue-600 text-white px-6 py-4 flex justify-between items-center shadow-md">
@@ -16,7 +15,7 @@ function Navbar({ cartCount, openModal }) {
   );
 }
 
-// ✅ Product Card Component
+
 function ProductCard({ product, addToCart }) {
   return (
     <div className="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition">
@@ -39,7 +38,7 @@ function ProductCard({ product, addToCart }) {
   );
 }
 
-// ✅ Cart Modal Component
+
 function CartModal({ cart, closeModal, removeFromCart }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
@@ -87,14 +86,14 @@ function CartModal({ cart, closeModal, removeFromCart }) {
   );
 }
 
-// ✅ Main App Component
+
 export default function App() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addedMessage, setAddedMessage] = useState("");
 
-  // Fetch products
+ 
   useEffect(() => {
     axios
       .get("https://fakestoreapi.com/products")
@@ -102,7 +101,7 @@ export default function App() {
       .catch((err) => console.error("Error fetching products:", err));
   }, []);
 
-  // Add to Cart function
+
   const addToCart = (product) => {
     const alreadyAdded = cart.find((item) => item.id === product.id);
     if (alreadyAdded) {
@@ -113,11 +112,11 @@ export default function App() {
     setCart([...cart, product]);
     setAddedMessage(`${product.title.slice(0, 25)} added to cart!`);
 
-    // Clear popup after 2 seconds
+  
     setTimeout(() => setAddedMessage(""), 2000);
   };
 
-  // Remove item from cart
+
   const removeFromCart = (id) => {
     setCart(cart.filter((item) => item.id !== id));
   };
